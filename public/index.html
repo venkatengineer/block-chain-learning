@@ -1,0 +1,27 @@
+<h1>VenkatCoin Wallet</h1>
+
+<input id="from" placeholder="from wallet">
+<input id="to" placeholder="to wallet">
+<input id="amount" placeholder="amount">
+
+<button onclick="sendCoin()">Send Coin</button>
+
+<script>
+
+async function sendCoin(){
+
+const from = document.getElementById("from").value
+const to = document.getElementById("to").value
+const amount = document.getElementById("amount").value
+
+await fetch("/transaction",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({from,to,amount})
+})
+
+alert("Transaction sent")
+
+}
+
+</script>
